@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LOCK = ROOT / "requirements-lock.txt"
 TORCH_INDEX = "https://download.pytorch.org/whl/cpu"
-ROOTS = ("torch==2.9.1+cpu", "numpy==2.3.3", "pyyaml==6.0.3", "psutil==7.2.2")
+ROOTS = ("torch==2.9.1+cpu", "numpy==2.3.3", "pyyaml==6.0.4", "psutil==7.2.2")
 HEADER = """\
 # SPDX-FileCopyrightText: 2026 seuclkzsd and the EdgeFDL contributors
 # SPDX-License-Identifier: Apache-2.0

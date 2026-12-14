@@ -38,6 +38,8 @@ from .alarms import dumps
 WEB = os.path.join(os.path.dirname(__file__), "web")
 LOCAL_NAMES = ("localhost", "127.0.0.1", "::1")
 MAX_BODY = 64 * 1024
+# /api/export/<名称> 可下载的日志文件
+EXPORTS = {"measure_log.csv": "measure_log.csv", "alarm_log.csv": "alarm_log.csv"}
 # /api/inject 的取值范围（value 的含义见 docs/api.md）；route_drift 另须使开销不超过 OSPF 上限 65535
 VALUE_RANGE = {"delay": (0.0, 10000.0, "ms"), "jitter": (0.0, 10000.0, "ms"),
                "loss": (0.0, 1.0, "（丢包率）"), "bandwidth": (0.0, 1.0, "（剩余带宽比例）")}
@@ -218,8 +220,9 @@ def make_handler(engine, topo: Topology, allow_inject: bool = True):
                 if u.path == "/api/series":
                     return self._send(200, engine.target_series(q.get("link", [""])[0]))
                 if u.path.startswith("/api/export/"):
-                    name = os.path.basename(u.path)
-                    if name not in ("measure_log.csv", "alarm_log.csv"):
+                    # 文件名取自常量表而不是请求路径，响应头里不会出现请求中的任何字节
+                    name = EXPORTS.get(os.path.basename(u.path))
+                    if name is None:
                         return self._send(404, {"error": "unknown"})
                     with open(os.path.join(engine.log_dir, name), "rb") as f:
                         return self._send(200, f.read(), "text/csv; charset=utf-8",
