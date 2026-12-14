@@ -28,7 +28,7 @@ optionally, psutil; the other nine are dependencies of PyTorch.
 <!-- licenses:begin (printed by tools/dev/licenses.py --lock requirements-lock.txt --markdown inside the image) -->
 | Package | Version | License | Required by |
 |---|---|---|---|
-| filelock | 4.2.5 | MIT | torch |
+| filelock | 4.5.3 | MIT | torch |
 | fsspec | 2026.9.0 | BSD-3-Clause | torch |
 | Jinja2 | 3.1.6 | BSD-3-Clause | torch |
 | MarkupSafe | 3.0.4 | BSD-3-Clause | jinja2 |
@@ -36,7 +36,7 @@ optionally, psutil; the other nine are dependencies of PyTorch.
 | networkx | 3.7 | BSD-3-Clause | torch |
 | numpy | 2.3.3 | BSD-3-Clause | direct |
 | psutil | 7.2.2 | BSD-3-Clause | direct |
-| PyYAML | 6.0.3 | MIT | direct |
+| PyYAML | 6.0.4 | MIT | direct |
 | setuptools | 84.2.1 | MIT | torch |
 | sympy | 1.14.0 | BSD-3-Clause | torch |
 | torch | 2.9.1+cpu | BSD-3-Clause | direct |

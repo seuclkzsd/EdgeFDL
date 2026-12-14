@@ -22,7 +22,7 @@ permissions:
 jobs:
   visibility:
     name: repository visibility
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       public: ${{ steps.repo.outputs.public }}
@@ -40,7 +40,7 @@ jobs:
     name: analyze (Python)
     needs: visibility
     if: needs.visibility.outputs.public == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: read

@@ -26,6 +26,10 @@ updates:
     labels: ["dependencies"]
     ignore:
       - dependency-name: torch
+      # sympy 1.14.0 (required by torch) declares mpmath<1.4, so pip check in the image fails on 1.4.x.
+      # Drop this rule once the locked sympy accepts it.
+      - dependency-name: mpmath
+        versions: [">=1.4"]
     groups:
       python:
         patterns: ["*"]

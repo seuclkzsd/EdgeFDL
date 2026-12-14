@@ -28,7 +28,7 @@ jobs:
   gate:
     name: Pages available?
     if: github.ref == 'refs/heads/main' && github.event.repository.private == false
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       pages: read
@@ -52,7 +52,7 @@ jobs:
     name: Build the site
     needs: gate
     if: needs.gate.outputs.enabled == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Check out
@@ -71,7 +71,7 @@ jobs:
   deploy:
     name: Publish
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       pages: write
